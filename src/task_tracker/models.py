@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
+from datetime import datetime, timezone
 
 
 class Status(Enum):
@@ -20,15 +21,11 @@ class Task:
     description: str = ""
     status: Status = Status.NEW
     priority: Priority = Priority.MEDIUM
+    completed_at: datetime | None = None
 
     def move_to(self, new_status: Status) -> None:
         self.status = new_status
-
-
-work = Task("Clean", "I need to clean my car")
-study = Task("Study prog", status=Status.IN_PROGRESS, priority=Priority.HIGH)
-
-study.move_to(Status.DONE)
-
-print(work)
-print(study)
+        if new_status == Status.DONE:
+            self.completed_at = datetime.now(timezone.utc)
+        else:
+            self.completed_at = None
