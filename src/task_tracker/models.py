@@ -1,6 +1,6 @@
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from enum import Enum
-from datetime import datetime, timezone
 
 
 class Status(Enum):
@@ -26,6 +26,11 @@ class Task:
     def move_to(self, new_status: Status) -> None:
         self.status = new_status
         if new_status == Status.DONE:
-            self.completed_at = datetime.now(timezone.utc)
+            self.completed_at = datetime.now(UTC)
         else:
             self.completed_at = None
+
+    def __post_init__(self) -> None:
+        self.name = self.name.strip()
+        if not self.name:
+            raise ValueError("Название не может быть пустым")
